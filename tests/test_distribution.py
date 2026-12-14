@@ -43,7 +43,8 @@ class DistributionTests(unittest.TestCase):
 
     def test_linked_skill_is_skipped_and_never_replaced(self):
         self.names = self.names[:1]
-        linked = self.dest / self.names[0]
+        # Match the installer's canonical parent even if TEMP uses a short path or junction.
+        linked = self.dest.resolve() / self.names[0]
         original = Path.is_symlink
 
         def is_link(path):
