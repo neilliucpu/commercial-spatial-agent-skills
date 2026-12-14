@@ -1,0 +1,38 @@
+{
+  "schema": "dcc-change-coupling/1",
+  "units": "mm",
+  "relation_fields": ["assembly_id", "host", "rest_on", "companions"],
+  "actions": ["follow", "reseat", "remove", "add", "keep"],
+  "rules": [
+    {
+      "role": "beam",
+      "dependent_roles": ["wall_end", "upper_infill", "ceiling", "ceiling_frame", "ceiling_hanger", "hanger"],
+      "checks": ["bearing_contact", "wall_end_and_upper_infill", "ceiling_interface", "suspension_anchors"]
+    },
+    {
+      "role": "light_fixture",
+      "dependent_roles": ["cable_tray", "hanger", "emitter", "emissive_face", "lighting_circuit"],
+      "checks": ["fixture_mount", "orphan_cable_tray", "orphan_hanger", "emitter_position_and_direction", "circuit_assignment"]
+    },
+    {
+      "role": "cabinet",
+      "dependent_roles": ["shelf", "display_item", "shelf_light_strip"],
+      "checks": ["shelf_support", "display_item_support_per_shelf", "light_strip_coverage_per_shelf", "room_boundary_delta"]
+    },
+    {
+      "role": "door",
+      "dependent_roles": ["door_frame", "opening", "door_track", "door_leaf", "skirting", "door_swing_clearance"],
+      "checks": ["opening_dimensions", "frame_anchorage", "skirting_termination", "door_swing_clearance", "room_boundary_delta"]
+    },
+    {
+      "role": "window",
+      "dependent_roles": ["window_frame", "opening", "window_track", "window_leaf", "sill", "window_swing_clearance"],
+      "checks": ["opening_dimensions", "frame_anchorage", "window_swing_clearance", "room_boundary_delta"]
+    },
+    {
+      "role": "table",
+      "dependent_roles": ["tabletop_prop", "tabletop_equipment", "aisle_boundary"],
+      "checks": ["tabletop_support", "tabletop_edge_clearance", "aisle_clear_width_delta", "room_boundary_delta"]
+    }
+  ]
+}

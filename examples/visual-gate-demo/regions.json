@@ -1,0 +1,18 @@
+{
+  "cove_origin": {
+    "candidate": [
+      0.21,
+      0.05,
+      0.59,
+      0.25
+    ]
+  },
+  "protected_shelving": {
+    "candidate": [
+      0.59,
+      0.29,
+      0.94,
+      0.77
+    ]
+  }
+}

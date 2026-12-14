@@ -1,0 +1,46 @@
+{
+  "unit": "mm",
+  "basis": "Synthetic clearance route example",
+  "zones": [
+    {
+      "id": "Trial-Zone-1",
+      "boundary": [
+        0,
+        0,
+        4000,
+        4000
+      ],
+      "items": [
+        {
+          "id": "Cabinet-Door-Sweep",
+          "shape": [
+            500,
+            0,
+            1000,
+            500
+          ],
+          "move": [
+            0,
+            800
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "id": "Restock-Route",
+          "width": 400,
+          "points": [
+            [
+              200,
+              1100
+            ],
+            [
+              3000,
+              1100
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

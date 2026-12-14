@@ -1,0 +1,135 @@
+{
+  "version": "CN-interior-3.1",
+  "project": {
+    "scope": [
+      "Scope",
+      "Cross-check design brief, sheet register, actual pages, drawing types, and revision scope",
+      "Log missing sheets, addenda, discipline boundaries, and exclusion basis"
+    ],
+    "applicability": [
+      "Basis",
+      "Record applicable local standard editions, regional rules, and occupancy classification",
+      "List project-specific clauses and extend checklist by applicable chapters"
+    ],
+    "surveys": [
+      "As-Built",
+      "Verify handover basis for base-building revision, columns, shear walls, exterior glazing, and structural openings",
+      "Check source drawings against site changes and list affected elements separately"
+    ],
+    "levels": [
+      "As-Built",
+      "Verify floor correspondence, elevation datums, beam soffits, and finished-floor relationships",
+      "Check base-building sections, site re-measurements, and floor build-up details"
+    ],
+    "layers": [
+      "As-Built",
+      "Verify xrefs, blocks, proxy entities, and frozen layers match source drawings",
+      "Cold-reopen natively and verify xref paths, transforms, and layer states"
+    ],
+    "chains": [
+      "Dimensions",
+      "Confirm segment dimensions close cleanly onto overall totals with wall thicknesses and column projections accounted for",
+      "Sum segments independently along the same control line and report deltas and endpoints"
+    ],
+    "links": [
+      "Cross-Sheet",
+      "Verify bidirectional closure of callouts across plans, elevations, sections, details, and door schedules",
+      "Check target, back-reference, and revision for each callout; list missing targets"
+    ],
+    "finish": [
+      "Details",
+      "Confirm material codes, substrate thicknesses, joints, and assembly details are consistent",
+      "Cross-check finish schedules and construction details by specific location"
+    ],
+    "floor": [
+      "Details",
+      "Confirm floor elevations, material transitions, thresholds, and wet-area slopes are buildable",
+      "Inspect build-up details and levels across affected zones"
+    ],
+    "route": [
+      "Specialist",
+      "Confirm circulation, egress, and accessibility basis covers the current scope",
+      "Route to specialist review under applicable codes and record locations, calculations, and findings"
+    ],
+    "systems": [
+      "Specialist",
+      "Confirm plumbing, electrical, and HVAC interfaces match equipment schedules",
+      "Verify equipment requirements, connections, positions, and service clearances"
+    ],
+    "change": [
+      "Cross-Sheet",
+      "Confirm revisions are synchronized across master plans, enlargements, schedules, and allied disciplines",
+      "Track revised object IDs across before/after states and affected sheets"
+    ]
+  },
+  "sheet": {
+    "title": [
+      "Sheet",
+      "Confirm sheet title, sheet number, revision, sign-off block, and title block are complete",
+      "Verify title block against register and current deliverable purpose"
+    ],
+    "read": [
+      "Sheet",
+      "Verify plotted linework, text legibility, missing glyphs, masking, and clipping",
+      "Inspect full-scale output and densest zones on each page down to individual objects"
+    ],
+    "measure": [
+      "Sheet",
+      "Confirm independent paper-space measurements match stated scale",
+      "Verify orthogonal reference spans and check for unintended plot scaling"
+    ]
+  },
+  "room": {
+    "purpose": [
+      "Purpose",
+      "Confirm room function is traceable and matches draft labels or latest explicit instructions",
+      "Cross-check draft block attributes, text labels, room IDs, and design intent"
+    ],
+    "joint": [
+      "Details",
+      "Verify wall-to-column terminations, window operability, and mullion clearances",
+      "Check finished faces, wall termination stops, and window interfaces without unsupported furring"
+    ],
+    "path": [
+      "Usage",
+      "Confirm activity and circulation paths are continuous without furniture, column, or door-swing clashes",
+      "Verify against actual specified furniture and full travel paths rather than static gaps"
+    ]
+  },
+  "door": {
+    "clear": [
+      "Doors/Windows",
+      "Verify structural opening, frame thickness, and finished clear opening width for each door",
+      "Calculate separately from door schedule and approved hardware samples; verify on site"
+    ],
+    "hinge": [
+      "Doors/Windows",
+      "Confirm swing direction, hardware, and sweep clearance against adjacent elements",
+      "Check door swing arcs, handing, adjacent doors, operability, and collisions"
+    ]
+  },
+  "rcp": {
+    "elevation": [
+      "Ceiling",
+      "Verify beam soffits, suspended ceiling heights, and MEP clearance zones",
+      "Supplement with site measurements and coordinated ceiling sections"
+    ],
+    "service": [
+      "Ceiling",
+      "Confirm lighting, supply/return grilles, sprinklers, and smoke detectors have specialist basis",
+      "Overlay specialist service plans and resolve point-by-point clashes"
+    ],
+    "access": [
+      "Ceiling",
+      "Confirm access hatches align with serviceable equipment zones",
+      "Verify hatch clear sizes, framing grid, and removal paths"
+    ]
+  },
+  "dimension": {
+    "points": [
+      "Dimensions",
+      "Confirm native CAD dimension endpoints and measurement conventions match independent design basis",
+      "Supply endpoint list and verify survey points, measurement method, and displayed text"
+    ]
+  }
+}

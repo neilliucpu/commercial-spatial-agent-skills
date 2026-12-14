@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt -r requirements-cad.txt
+
+      - name: Check CAD dependencies before discovery
+        run: python -B -c "import ezdxf, shapely, pypdfium2, pypdf"
+
+      - name: Validate repository structure and hygiene
+        run: python -B scripts/validate_repo.py
+
+      - name: Run Core Infrastructure and CAD unit tests
+        run: python -B -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Run DCC model preflight self-tests
+        run: python -B skills/dcc-model-preflight/scripts/selftest.py
+
+      - name: Run commercial model rules independently
+        run: python -B skills/dcc-model-preflight/scripts/commercial_selftest.py
+
+      - name: Run commercial interior lighting smoke test
+        run: python -B skills/commercial-interior-lighting/scripts/lighting_plan_smoke.py
+
+      - name: Run render output grading unit tests
+        run: python -B -m unittest discover -s skills/commercial-render-output-grading/scripts -p "test_*.py"
+
+      - name: Run spatial coordination Node.js tests
+        run: node --test skills/dcc-modeling-control/scripts/validate-relations.test.mjs
+
+      - name: Verify dry-run skill installation
+        run: python -B scripts/install_skills.py --group all --dry-run

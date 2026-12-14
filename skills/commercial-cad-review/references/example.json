@@ -1,0 +1,48 @@
+{
+  "revision": "South-wing width trial",
+  "basis": "Verify cold-reopened DXF against delivery list, original IDs, and design parameters",
+  "unit": 4,
+  "labels": [
+    "W02 Storage"
+  ],
+  "counts": {
+    "DIMENSION": 93
+  },
+  "layouts": {
+    "P01": {
+      "scales": [
+        75
+      ],
+      "locked": true,
+      "visible": [
+        "CP-WALL",
+        "CP-GLASS"
+      ]
+    },
+    "C05": {
+      "scales": [
+        20
+      ],
+      "locked": true,
+      "visible": [
+        "CP-WALL",
+        "CP-GLASS"
+      ]
+    }
+  },
+  "spans": [
+    {
+      "a": [
+        948955.5784429056,
+        -336414.0862
+      ],
+      "b": [
+        951655.5784429056,
+        -336414.0862
+      ],
+      "layer": "CP-DIM-L",
+      "mm": 2700.0,
+      "id": "S01-L"
+    }
+  ]
+}

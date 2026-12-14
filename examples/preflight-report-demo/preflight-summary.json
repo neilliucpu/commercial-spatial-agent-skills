@@ -1,0 +1,426 @@
+{
+  "schema": "dcc-model-check/1",
+  "host": "geometry-fixture",
+  "native_objects": 8,
+  "allowed": false,
+  "open_count": 7,
+  "unchecked_count": 0,
+  "counts": {
+    "FAIL": 6,
+    "PASS": 7
+  },
+  "blockers": [
+    {
+      "id": "support",
+      "objects": [
+        "book",
+        "shelf"
+      ],
+      "position_mm": [
+        20,
+        20,
+        22
+      ],
+      "method": "native fixture unit-box geometry, registered functional relations",
+      "metric": {
+        "gap_mm": 12,
+        "penetration_mm": 0
+      },
+      "source": {
+        "path": "./synthetic-fixture/measurements.json",
+        "sha256": "9c82f1ab8ac1d588f5ad307cfe00a879845da3524ec41f64cc95503f0602734e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "rule": "support",
+      "mc_id": "MC-BCCC8CC409E9"
+    },
+    {
+      "id": "finish",
+      "objects": [
+        "wall1",
+        "wall2"
+      ],
+      "position_mm": [
+        20,
+        20,
+        22
+      ],
+      "method": "native fixture unit-box geometry, registered functional relations",
+      "metric": {
+        "mismatches": 1
+      },
+      "source": {
+        "path": "./synthetic-fixture/measurements.json",
+        "sha256": "9c82f1ab8ac1d588f5ad307cfe00a879845da3524ec41f64cc95503f0602734e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "rule": "finish",
+      "mc_id": "MC-9A3CB8826225"
+    },
+    {
+      "id": "material",
+      "objects": [
+        "wall1",
+        "wall2"
+      ],
+      "position_mm": [
+        20,
+        20,
+        22
+      ],
+      "method": "native fixture unit-box geometry, registered functional relations",
+      "metric": {
+        "missing": 1
+      },
+      "source": {
+        "path": "./synthetic-fixture/measurements.json",
+        "sha256": "9c82f1ab8ac1d588f5ad307cfe00a879845da3524ec41f64cc95503f0602734e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "rule": "material",
+      "mc_id": "MC-F620CB960615"
+    },
+    {
+      "id": "native:wall2",
+      "objects": [
+        "wall2"
+      ],
+      "position_mm": [
+        125.0,
+        150.0,
+        50.0
+      ],
+      "method": "Bound material or texture asset unavailable on native instance: gray",
+      "metric": {
+        "missing": 1
+      },
+      "source": {
+        "path": "./synthetic-fixture/scene-dump.json",
+        "sha256": "7dfdf18a41e1685ffc0e99a32bf0efd37a0139c7060ee837e3a0a60513eb085e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "rule": "material",
+      "mc_id": "MC-0D835CAABB1C"
+    },
+    {
+      "id": "placement",
+      "objects": [
+        "book",
+        "shelf"
+      ],
+      "position_mm": [
+        20,
+        20,
+        22
+      ],
+      "method": "native fixture unit-box geometry, registered functional relations",
+      "metric": {
+        "gap_mm": 12,
+        "penetration_mm": 0
+      },
+      "source": {
+        "path": "./synthetic-fixture/measurements.json",
+        "sha256": "9c82f1ab8ac1d588f5ad307cfe00a879845da3524ec41f64cc95503f0602734e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "rule": "placement",
+      "mc_id": "MC-B0B116FFFC78"
+    },
+    {
+      "id": "orphans",
+      "objects": [
+        "tray"
+      ],
+      "position_mm": [
+        20,
+        20,
+        22
+      ],
+      "method": "native fixture unit-box geometry, registered functional relations",
+      "metric": {
+        "orphans": 1
+      },
+      "source": {
+        "path": "./synthetic-fixture/measurements.json",
+        "sha256": "9c82f1ab8ac1d588f5ad307cfe00a879845da3524ec41f64cc95503f0602734e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "rule": "orphans",
+      "mc_id": "MC-842990FEA379"
+    },
+    {
+      "id": "native:tray",
+      "objects": [
+        "tray"
+      ],
+      "position_mm": [
+        50.0,
+        224.0,
+        107.0
+      ],
+      "method": "Host reference cannot be resolved",
+      "metric": {
+        "orphans": 1
+      },
+      "source": {
+        "path": "./synthetic-fixture/scene-dump.json",
+        "sha256": "7dfdf18a41e1685ffc0e99a32bf0efd37a0139c7060ee837e3a0a60513eb085e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "rule": "orphans",
+      "mc_id": "MC-842990FEA379"
+    },
+    {
+      "id": "shelf_light",
+      "objects": [
+        "shelf2"
+      ],
+      "position_mm": [
+        20,
+        20,
+        22
+      ],
+      "method": "native fixture unit-box geometry, registered functional relations",
+      "metric": {
+        "coverage": 0.0
+      },
+      "source": {
+        "path": "./synthetic-fixture/measurements.json",
+        "sha256": "9c82f1ab8ac1d588f5ad307cfe00a879845da3524ec41f64cc95503f0602734e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "rule": "shelf_light",
+      "mc_id": "MC-1F7B5CC888B4"
+    }
+  ],
+  "issues": {
+    "MC-BCCC8CC409E9": {
+      "id": "support",
+      "objects": [
+        "book",
+        "shelf"
+      ],
+      "position_mm": [
+        20,
+        20,
+        22
+      ],
+      "method": "native fixture unit-box geometry, registered functional relations",
+      "metric": {
+        "gap_mm": 12,
+        "penetration_mm": 0
+      },
+      "source": {
+        "path": "./synthetic-fixture/measurements.json",
+        "sha256": "9c82f1ab8ac1d588f5ad307cfe00a879845da3524ec41f64cc95503f0602734e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "mc_id": "MC-BCCC8CC409E9",
+      "rule": "support",
+      "state": "OPEN",
+      "origin": [
+        "machine"
+      ],
+      "object_names": {
+        "book": "book",
+        "shelf": "shelf"
+      }
+    },
+    "MC-9A3CB8826225": {
+      "id": "finish",
+      "objects": [
+        "wall1",
+        "wall2"
+      ],
+      "position_mm": [
+        20,
+        20,
+        22
+      ],
+      "method": "native fixture unit-box geometry, registered functional relations",
+      "metric": {
+        "mismatches": 1
+      },
+      "source": {
+        "path": "./synthetic-fixture/measurements.json",
+        "sha256": "9c82f1ab8ac1d588f5ad307cfe00a879845da3524ec41f64cc95503f0602734e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "mc_id": "MC-9A3CB8826225",
+      "rule": "finish",
+      "state": "OPEN",
+      "origin": [
+        "machine"
+      ],
+      "object_names": {
+        "wall1": "wall1",
+        "wall2": "wall2"
+      }
+    },
+    "MC-F620CB960615": {
+      "id": "material",
+      "objects": [
+        "wall1",
+        "wall2"
+      ],
+      "position_mm": [
+        20,
+        20,
+        22
+      ],
+      "method": "native fixture unit-box geometry, registered functional relations",
+      "metric": {
+        "missing": 1
+      },
+      "source": {
+        "path": "./synthetic-fixture/measurements.json",
+        "sha256": "9c82f1ab8ac1d588f5ad307cfe00a879845da3524ec41f64cc95503f0602734e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "mc_id": "MC-F620CB960615",
+      "rule": "material",
+      "state": "OPEN",
+      "origin": [
+        "machine"
+      ],
+      "object_names": {
+        "wall1": "wall1",
+        "wall2": "wall2"
+      }
+    },
+    "MC-0D835CAABB1C": {
+      "id": "native:wall2",
+      "objects": [
+        "wall2"
+      ],
+      "position_mm": [
+        125.0,
+        150.0,
+        50.0
+      ],
+      "method": "Bound material or texture asset unavailable on native instance: gray",
+      "metric": {
+        "missing": 1
+      },
+      "source": {
+        "path": "./synthetic-fixture/scene-dump.json",
+        "sha256": "7dfdf18a41e1685ffc0e99a32bf0efd37a0139c7060ee837e3a0a60513eb085e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "mc_id": "MC-0D835CAABB1C",
+      "rule": "material",
+      "state": "OPEN",
+      "origin": [
+        "machine"
+      ],
+      "object_names": {
+        "wall2": "wall2"
+      }
+    },
+    "MC-B0B116FFFC78": {
+      "id": "placement",
+      "objects": [
+        "book",
+        "shelf"
+      ],
+      "position_mm": [
+        20,
+        20,
+        22
+      ],
+      "method": "native fixture unit-box geometry, registered functional relations",
+      "metric": {
+        "gap_mm": 12,
+        "penetration_mm": 0
+      },
+      "source": {
+        "path": "./synthetic-fixture/measurements.json",
+        "sha256": "9c82f1ab8ac1d588f5ad307cfe00a879845da3524ec41f64cc95503f0602734e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "mc_id": "MC-B0B116FFFC78",
+      "rule": "placement",
+      "state": "OPEN",
+      "origin": [
+        "machine"
+      ],
+      "object_names": {
+        "book": "book",
+        "shelf": "shelf"
+      }
+    },
+    "MC-842990FEA379": {
+      "id": "native:tray",
+      "objects": [
+        "tray"
+      ],
+      "position_mm": [
+        50.0,
+        224.0,
+        107.0
+      ],
+      "method": "Host reference cannot be resolved",
+      "metric": {
+        "orphans": 1
+      },
+      "source": {
+        "path": "./synthetic-fixture/scene-dump.json",
+        "sha256": "7dfdf18a41e1685ffc0e99a32bf0efd37a0139c7060ee837e3a0a60513eb085e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "mc_id": "MC-842990FEA379",
+      "rule": "orphans",
+      "state": "OPEN",
+      "origin": [
+        "machine"
+      ],
+      "object_names": {
+        "tray": "tray"
+      }
+    },
+    "MC-1F7B5CC888B4": {
+      "id": "shelf_light",
+      "objects": [
+        "shelf2"
+      ],
+      "position_mm": [
+        20,
+        20,
+        22
+      ],
+      "method": "native fixture unit-box geometry, registered functional relations",
+      "metric": {
+        "coverage": 0.0
+      },
+      "source": {
+        "path": "./synthetic-fixture/measurements.json",
+        "sha256": "9c82f1ab8ac1d588f5ad307cfe00a879845da3524ec41f64cc95503f0602734e"
+      },
+      "status": "FAIL",
+      "priority": "P0",
+      "mc_id": "MC-1F7B5CC888B4",
+      "rule": "shelf_light",
+      "state": "OPEN",
+      "origin": [
+        "machine"
+      ],
+      "object_names": {
+        "shelf2": "shelf2"
+      }
+    }
+  }
+}

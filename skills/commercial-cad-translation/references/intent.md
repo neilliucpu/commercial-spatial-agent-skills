@@ -1,0 +1,24 @@
+# From Model Spatial Relations to Revisable Floor Plans
+
+1. Read the raw draft first and run `flow.py uses` to extract room IDs, uses, and label coordinates. Pin the registered property base plan and verified CAD design candidates. Mixed CAD extracted shells are for trial layouts only; unverified draft partitions, 3D model dimensions, and screenshot pixels can never serve as a base plan.
+2. Only for rooms adopting model design intent, derive relations from native door frames, adjacent fixed glazing, component hierarchies, material zones, local sections, or trusted caches. Check relative entry positions, sightlines, adjacencies, and sequence order; log traceable `witness` strings and `usable: true`. Check adjacent candidates to confirm whether they belong to the same door assembly; visually closed leaves never determine swing direction. If a model file is damaged, discard that batch of model relations and fall back to verified CAD design parameters.
+3. Resolve precedence per field. Structure always comes from property CAD. Room use follows `user` -> `draft_text` -> `draft_record`. Spatial expression follows `user` -> `model` -> `draft`. Propose optimizations when the model improves spatial design; branch trade-offs through `commercial-cad-options` with reversible recommended continuation. Never forward 3D coordinates, wall thicknesses, opening widths, elevations, seat counts, or free text from model relation packs—recompute placement, shared partitions, door/window edges, column corners, and seating in CAD. When no CAD candidates exist yet, use `commercial-cad-layout` and `strip` on a representative bay and adjacent rooms before translating.
+4. `flow.py translate <manifest.json> <new_dir>` generates `intent.json` and `design.json`. The latter carries forward verified CAD parameters with per-room `design_use` and `relations` while stripping model caches (`mesh: null`). Inspect per-room `holds` and `ignored` entries: leave unresolved rooms unseated and reset seats to `0` on storage rooms. For selected `door_fixed_glass` fronts, `fronts.dxf` outputs alignment check lines—reconcile them against the plan rather than stacking them as secondary wall layers in final sheets.
+5. Downstream drafting scripts must consume and validate each relation explicitly and list unsupported fields as pending. Bay width changes must recompute both adjacent rooms and enlargements. Derive P-sheets and C-sheets from one plan object set and verify cold DXFs and plotted PDFs. Alignment of glazing lines only verifies endpoints—check door swings, clear widths, and circulation separately, and never auto-generate reflected ceiling plans without ceiling data.
+
+## Input Schema
+
+Paths are relative to the manifest JSON. File specs use `{"file": "<rel_path>", "sha256": "<lower_sha256>"}` with extra fields below:
+
+- `base`: adds `source` (`"property_original_cad"` or `"unconfirmed_cad_extract"`), `unit: "mm"`, and `origin` description (`property_original_cad` also requires `confirmed_by` and `revision`). `plan`: adds `source: "cad_design"` pointing to a separate CAD design candidate JSON (never rename exported 3D model numbers as CAD candidates).
+- `revision`: active design revision string. `rooms`: independent expected room ID list. `draft_sha256`: pins draft provenance. `uses`: file spec pointing to `uses.py` output.
+- `plan` JSON must contain `shell_sha256` and `rooms`. Each room defines `id`, orthogonal interior `box` (`[xmin, ymin, xmax, ymax]`), optional `entry` (`N`/`S`/`E`/`W`), and `seats`. Handle angled or irregular rooms locally rather than forcing rectangular boxes.
+- `references`: optional array of file specs with `kind` in `("draft", "model", "user")`. Each observation entry follows:
+
+```json
+[{"id": "S03", "field": "front", "value": "door_fixed_glass", "usable": true, "witness": "Assembly F3 and adjacent fixed pane G3 verified in native section"}]
+```
+
+Supported values: `front` (`door_fixed_glass`, `solid_door`, `double`, `open`, `sliding`), `faces` (`N`/`S`/`E`/`W`), `privacy` (`transparent`/`opaque`/`partial`), `sequence` (`linear`/`loop`/`island`/`branch`), and `near`/`connects` (valid distinct room IDs). Only `door_fixed_glass` generates orthogonal alignment overlays (`fronts.dxf`); hand other relations to layout trials rather than marking them drawn.
+
+- When generating door-glazing alignment overlays, supply `front_profile` (`basis`, single `frame` jamb width, `end` clearance, and `glass` double-line spacing), plus CAD candidate fields `wall`, `return_mm`, `opening`, `columns` dict of boxes, and `stops` array of window-edge obstacle boxes. Door origin starts on the left for `N`, right for `S`, and bottom for `E`/`W`. Mid-span obstacles trigger a hold for manual segmentation. Layers `REF-JAMB`, `REF-GLASS`, and `REF-OPEN` are alignment references only.

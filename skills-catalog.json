@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "name": "commercial-spatial-agent-skills",
+  "version": "0.1.0",
+  "groups": {
+    "core": {
+      "title": "Core Agent Infrastructure",
+      "description": "Cross-workflow primitives for lightweight visual review, multi-step verification ledgers, and Windows DCC process ownership guards.",
+      "skills": [
+        "render-review-lightweight",
+        "task-and-visual-verification",
+        "dcc-session-watchdog"
+      ]
+    },
+    "cad": {
+      "title": "Commercial CAD Construction Drawings",
+      "description": "End-to-end 2D commercial floor plan layout, room-use detection, construction drawing review, option branching, and 3D-to-CAD translation.",
+      "skills": [
+        "commercial-cad-plan",
+        "commercial-cad-review",
+        "commercial-cad-layout",
+        "commercial-cad-room-use",
+        "commercial-cad-options",
+        "commercial-cad-translation"
+      ]
+    },
+    "su-vray": {
+      "title": "SketchUp + V-Ray Modeling & Rendering Workflow",
+      "description": "Geometry preflight, construction-order component control, interior lighting, PBR surfacing, camera/reference matching, VFB/LUT grading, and pipeline gates.",
+      "skills": [
+        "dcc-model-preflight",
+        "dcc-modeling-control",
+        "commercial-interior-lighting",
+        "commercial-material-surfacing",
+        "commercial-shot-and-reference",
+        "commercial-render-output-grading",
+        "commercial-render-automation"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "name": "render-review-lightweight",
+      "group": "core",
+      "summary": "Generate lightweight previews, 1:1 inspection crops, and side-by-side A/B comparisons from full-resolution renders."
+    },
+    {
+      "name": "task-and-visual-verification",
+      "group": "core",
+      "summary": "Prevent step omissions, enforce protected regions, and verify visual parity with state ledgers across long tasks."
+    },
+    {
+      "name": "dcc-session-watchdog",
+      "group": "core",
+      "summary": "Verify DCC process ownership on Windows and maintain safe session cleanup ledgers for SketchUp, V-Ray, Max, and Blender."
+    },
+    {
+      "name": "commercial-cad-plan",
+      "group": "cad",
+      "summary": "Orchestrate 2D commercial interior CAD floor plan design, revision loops, and construction drawing set preparation."
+    },
+    {
+      "name": "commercial-cad-review",
+      "group": "cad",
+      "summary": "Audit commercial CAD construction drawings (DWG/DXF/PDF) for room labels, dimension endpoints, layers, viewports, and missing items."
+    },
+    {
+      "name": "commercial-cad-layout",
+      "group": "cad",
+      "summary": "Test commercial zoning, column-wall alignment, daylight room partitioning, furniture ergonomics, and circulation clearance."
+    },
+    {
+      "name": "commercial-cad-room-use",
+      "group": "cad",
+      "summary": "Extract room labels, block attributes, and functional adjacencies from CAD sketches into a structured retention inventory."
+    },
+    {
+      "name": "commercial-cad-options",
+      "group": "cad",
+      "summary": "Structure and compare 2D commercial layout alternatives when substantive design trade-offs arise."
+    },
+    {
+      "name": "commercial-cad-translation",
+      "group": "cad",
+      "summary": "Translate spatial intent from approximate 3D reference models into dimensioned 2D CAD plans and verify vertical glazing/furniture alignment."
+    },
+    {
+      "name": "dcc-model-preflight",
+      "group": "su-vray",
+      "summary": "Run native SketchUp, 3ds Max, and Blender geometry, seam, organization, and render-job preflight audits."
+    },
+    {
+      "name": "dcc-modeling-control",
+      "group": "su-vray",
+      "summary": "Model and edit approved architectural assemblies, furniture, and fixtures in construction order with strict component ID tracking."
+    },
+    {
+      "name": "commercial-interior-lighting",
+      "group": "su-vray",
+      "summary": "Design and verify commercial interior lighting in SketchUp + V-Ray using HDRI domes, physical fixtures, and strict invisible-fill policies."
+    },
+    {
+      "name": "commercial-material-surfacing",
+      "group": "su-vray",
+      "summary": "Audit and configure PBR material slots, glass separation, wood-grain UV alignment, roughness, and color spaces in SketchUp + V-Ray."
+    },
+    {
+      "name": "commercial-shot-and-reference",
+      "group": "su-vray",
+      "summary": "Calibrate commercial camera framing, two-point perspective, focal lengths, and aesthetic reference matching across multi-view suites."
+    },
+    {
+      "name": "commercial-render-output-grading",
+      "group": "su-vray",
+      "summary": "Manage V-Ray test and production renders, sampling logs, step receipts, VFB curve/LUT grading, and multi-camera color consistency."
+    },
+    {
+      "name": "commercial-render-automation",
+      "group": "su-vray",
+      "summary": "Coordinate end-to-end commercial rendering from white-model validation through lighting, surfacing, and batch delivery gates."
+    }
+  ]
+}

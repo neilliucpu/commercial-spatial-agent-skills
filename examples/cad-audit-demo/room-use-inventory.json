@@ -1,0 +1,108 @@
+{
+  "draft_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "rooms": [
+    {
+      "id": "R01",
+      "use": "reception",
+      "source": "draft_text",
+      "action": "Preserve room purpose; optimize geometry",
+      "records": [
+        {
+          "text": "Reception\n24.0 m2",
+          "use": "reception",
+          "path": [
+            "1A2"
+          ],
+          "layer": "A-AREA-TEXT",
+          "xy": [
+            1200,
+            1500
+          ]
+        }
+      ],
+      "user_record": null,
+      "draft_record": null,
+      "model_hint": null,
+      "requested_use": null
+    },
+    {
+      "id": "R02",
+      "use": null,
+      "source": "review_conflict",
+      "action": "Confirm room purpose before laying out",
+      "records": [
+        {
+          "text": "Conference Room\n32.5 m2",
+          "use": "meeting",
+          "path": [
+            "1B4"
+          ],
+          "layer": "A-AREA-TEXT",
+          "xy": [
+            5400,
+            1500
+          ]
+        }
+      ],
+      "user_record": null,
+      "draft_record": null,
+      "model_hint": null,
+      "requested_use": null
+    },
+    {
+      "id": "R03",
+      "use": "storage",
+      "source": "draft_text",
+      "action": "Preserve utility function; do not add seating from adjacent rooms",
+      "records": [
+        {
+          "text": "Storage\n8.0 m2",
+          "use": "storage",
+          "path": [
+            "1C8"
+          ],
+          "layer": "A-AREA-TEXT",
+          "xy": [
+            8800,
+            1500
+          ]
+        }
+      ],
+      "user_record": null,
+      "draft_record": null,
+      "model_hint": null,
+      "requested_use": null
+    },
+    {
+      "id": "R04",
+      "use": null,
+      "source": "review_conflict",
+      "action": "Confirm room purpose before laying out",
+      "records": [],
+      "user_record": null,
+      "draft_record": null,
+      "model_hint": null,
+      "requested_use": null
+    }
+  ],
+  "unassigned": [
+    {
+      "text": "Meeting Room",
+      "use": "meeting",
+      "path": [
+        "1D1"
+      ],
+      "layer": "A-AREA-TEXT",
+      "xy": [
+        7200,
+        2100
+      ],
+      "candidates": [
+        "R02",
+        "R04"
+      ]
+    }
+  ],
+  "notes": [],
+  "manual": []
+}

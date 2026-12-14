@@ -1,0 +1,25 @@
+{
+  "zone": "South Wing S01 to S11",
+  "revision": "South-wing width trial",
+  "issue": "Retain eleven offices and forty seats; how should partitions terminate at columns?",
+  "options": {
+    "recommend": {
+      "method": "Keep corridor face continuous, align three partitions flush to column faces, and adjust remaining bays to window mullions and furniture",
+      "effect": "Clear bay widths 2150 to 2745 mm, retains 40 seats, partial column projections remain on one side",
+      "basis": "Reference office layout C01, C05 and native cold-reopened DXF trial",
+      "feasible": true
+    },
+    "standard": {
+      "method": "Apply local construction drawing conventions for segmented datum dimensions, openings, and column-edge callouts, locking endpoints before bay review",
+      "effect": "Explicitly documents column projections and clear widths while checking usability per room without assuming uniform bay widths",
+      "basis": "Standard partition elevation detail and door opening verification conventions",
+      "feasible": true
+    },
+    "model": {
+      "method": "Adopt the 3D model's door-and-fixed-glazing rhythm and corridor elevation intent while snapping walls to property CAD column positions",
+      "effect": "Closer to visual reference intent; requires re-checking adjacent window mullions and desk clearances",
+      "basis": "Reference 3D door-glazing assembly and mullion section records (spatial relations only)",
+      "feasible": true
+    }
+  }
+}
